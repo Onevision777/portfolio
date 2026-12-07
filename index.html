@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дубляж видео на русский — ONEVISION · Олег Руднев</title>
+<meta name="description" content="Английская лекция или курс зазвучит по-русски голосом заказчика: распознавание, перевод, редактура, озвучка, титры. Всё на моём компьютере — видео никуда не отправляется. 100–220 ₽ за минуту.">
+<meta name="theme-color" content="#F8FAFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ONEVISION">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Дубляж видео на русский — вашим голосом, без студии и облака">
+<meta property="og:description" content="Распознаю речь, переведу с учётом терминов, уложу в тайминг и озвучу голосом, склонированным с вашей записи. Всё на моём компьютере. 100–220 ₽ за минуту.">
+<meta property="og:url" content="https://onevision777.github.io/portfolio/">
+<meta property="og:image" content="https://onevision777.github.io/portfolio/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<style>
+/* ---------- Шрифт ---------- */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('assets/fonts/inter-cyrillic.woff2') format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+/* ---------- Переменные ---------- */
+:root{
+  --bg:#F8FAFC;
+  --surface:#FFFFFF;
+  --ink:#0F172A;
+  --ink-2:#334155;
+  --muted:#5A6B80;
+  --line:#E2E8F0;
+  --line-2:#CBD5E1;
+  --accent:#1966E5;
+  --accent-dark:#1557C9;
+  --accent-soft:#E8F1FD;
+  --teal:#00DCC5;
+  --dark:#151B25;
+  --radius:14px;
+  --radius-sm:12px;
+  --radius-lg:16px;
+  --wrap:1120px;
+  --gap:clamp(56px,7vw,96px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:17px;line-height:1.55;font-weight:400;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em;font-weight:700;overflow-wrap:break-word}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+svg{display:block;flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.section{padding-block:var(--gap);scroll-margin-top:72px}
+.section--tight{padding-block:clamp(40px,5vw,64px)}
+.section--line{border-top:1px solid var(--line)}
+
+.eyebrow{
+  display:inline-block;margin-bottom:14px;
+  font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+}
+.h2{font-size:clamp(26px,3.4vw,38px)}
+.lead{margin-top:14px;max-width:64ch;color:var(--ink-2);font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:1.5}
+
+/* ---------- Кнопки ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 22px;border:1px solid transparent;border-radius:var(--radius-sm);
+  font-size:16px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn--primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(25,102,229,.22)}
+.btn--primary:hover{background:var(--accent-dark);color:#fff}
+.btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{background:#fff;border-color:var(--accent);color:var(--accent)}
+.btn--wide{width:100%}
+.btn svg{width:18px;height:18px}
+
+/* ---------- Шапка ---------- */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(248,250,252,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;transition:border-color .2s ease;
+}
+.header.is-stuck{border-bottom-color:var(--line)}
+.header__inner{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:27px;width:auto}
+.nav{display:flex;align-items:center;gap:22px;margin-left:auto}
+.nav a{font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav a:hover{color:var(--accent);text-decoration:none}
+.header .btn{padding:10px 16px;font-size:15px}
+@media (max-width:900px){.nav{display:none}}
+@media (max-width:520px){.logo img{height:22px}.header .btn{padding:9px 13px;font-size:14px}}
+
+/* ---------- Первый экран ---------- */
+.hero{padding-block:clamp(32px,4.5vw,56px) clamp(48px,6vw,80px)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4vw,56px);align-items:start}
+.hero__title{font-size:clamp(28px,4.6vw,50px);letter-spacing:-.03em;line-height:1.08}
+.hero__sub{margin-top:20px;max-width:52ch;color:var(--ink-2);font-size:clamp(16px,1.5vw,18px);line-height:1.6}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero__trust{margin-top:20px;font-size:15px;color:var(--muted)}
+.hero__trust b{color:var(--ink);font-weight:600}
+@media (max-width:900px){
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .hero__sub{max-width:none}
+}
+@media (max-width:560px){
+  .hero__actions{flex-direction:column;align-items:stretch}
+  .hero__actions .btn{width:100%}
+  .hero__title{font-size:clamp(26px,7.6vw,34px)}
+}
+
+/* карточка конвейера */
+.flow{
+  border:1px solid #222C3A;border-radius:var(--radius-lg);background:var(--dark);
+  color:#E2E8F0;overflow:hidden;
+}
+.flow__head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 16px;border-bottom:1px solid #232D3B;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;color:#94A3B8;
+}
+.flow__head b{color:#fff;font-weight:600;letter-spacing:0;text-transform:none;font-size:14px}
+.flow__body{padding:6px 0}
+.flow__row{display:flex;align-items:baseline;gap:10px;padding:6px 16px;font-size:13.5px;line-height:1.35}
+.flow__n{
+  flex:none;width:18px;color:#94A3B8;font-variant-numeric:tabular-nums;font-size:12px;
+}
+.flow__what{color:#E2E8F0;flex:none}
+.flow__model{color:#7DD3FC;font-size:12.5px;margin-left:auto;text-align:right;overflow-wrap:anywhere}
+.flow__foot{
+  padding:12px 16px 14px;border-top:1px solid #232D3B;background:rgba(255,255,255,.02);
+  font-size:12.5px;line-height:1.5;color:#94A3B8;
+}
+.flow__foot b{color:#fff;font-weight:600}
+.flow__out{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.flow__out span{
+  padding:3px 8px;border-radius:6px;background:rgba(125,211,252,.12);
+  color:#7DD3FC;font-size:11.5px;white-space:nowrap;
+}
+@media (max-width:400px){.flow__model{display:none}}
+
+/* ---------- Пример со звуком ---------- */
+.demo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,3.5vw,40px);align-items:start}
+@media (max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+.demo__frame{
+  border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--dark);
+  overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.10);
+}
+.demo__frame video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.demo__switch{display:flex;gap:8px;padding:12px;border-top:1px solid #232D3B;background:#111823}
+.demo__tab{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 12px;border:1px solid #2B3748;border-radius:10px;background:transparent;
+  color:#CBD5E1;font-size:14px;font-weight:600;transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.demo__tab:hover{border-color:#3E4C60;color:#fff}
+.demo__tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.demo__tab svg{width:15px;height:15px}
+.demo__hint{padding:10px 14px 13px;font-size:12.5px;line-height:1.45;color:#94A3B8}
+.demo__side{display:grid;gap:16px}
+.demo__facts{display:grid;gap:10px}
+.demo__fact{display:flex;gap:10px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.demo__fact b{color:var(--ink);font-weight:600}
+.demo__fact::before{
+  content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--accent);
+}
+.demo__note{padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:14px;color:var(--muted)}
+
+/* ---------- Семь стадий и замеры ---------- */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:28px}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.step__n{
+  flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700;
+}
+.step h3{font-size:16px;font-weight:600;letter-spacing:0}
+.step p{margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.step p b{color:var(--ink-2);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.stat dt{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.stat dd{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+@media (max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shot{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.shot a{display:block}
+.shot img{width:100%;border-bottom:1px solid var(--line)}
+.shot figcaption{padding:12px 14px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.shot figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+
+.inline-link{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;font-weight:600;margin-top:24px}
+.inline-link svg{width:16px;height:16px}
+
+/* ---------- Ограничения ---------- */
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+@media (max-width:760px){.limits{grid-template-columns:minmax(0,1fr)}}
+.limit{padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.limit h3{font-size:15.5px;font-weight:600;letter-spacing:0}
+.limit p{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.limits__note{margin-top:18px;font-size:15px;color:var(--ink-2);max-width:70ch}
+
+/* ---------- Цена ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{
+  display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);
+}
+.plan--best{border-color:var(--accent);box-shadow:0 12px 30px rgba(25,102,229,.10)}
+.plan__tag{
+  align-self:flex-start;margin-bottom:10px;padding:3px 9px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.plan h3{font-size:19px;letter-spacing:-.01em}
+.plan__price{margin-top:10px;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.plan__price small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan__what{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--muted);flex:1}
+.plan__sum{
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  display:grid;gap:6px;font-size:14px;
+}
+.plan__sum div{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.plan__sum b{color:var(--ink);font-weight:600;white-space:nowrap}
+
+.extras{margin-top:26px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.extras h3{font-size:16px;font-weight:600}
+.extras ul{margin-top:12px;display:grid;gap:8px}
+.extras li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.extras li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.extras li b{font-weight:600}
+
+/* калькулятор */
+.calc{
+  margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:24px;align-items:start;
+}
+@media (max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc h3{font-size:18px;letter-spacing:-.01em}
+.calc__hint{margin-top:6px;font-size:14px;color:var(--muted)}
+.calc__field{margin-top:18px}
+.calc__label{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:7px}
+.calc__range{display:flex;align-items:center;gap:12px}
+.calc input[type="range"]{flex:1;min-width:0;accent-color:var(--accent);height:22px}
+.calc input[type="number"]{
+  width:82px;flex:none;padding:9px 10px;border:1px solid var(--line-2);border-radius:10px;
+  background:#fff;font-size:15px;font-variant-numeric:tabular-nums;
+}
+.calc__plans{display:grid;gap:8px;margin-top:8px}
+.calc__opt{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;font-size:14.5px;cursor:pointer;transition:border-color .15s ease,background-color .15s ease;
+}
+.calc__opt:hover{border-color:var(--line-2)}
+.calc__opt input{accent-color:var(--accent);width:17px;height:17px;flex:none;margin:0}
+.calc__opt.is-on{border-color:var(--accent);background:var(--accent-soft)}
+.calc__opt span{flex:1}
+.calc__opt b{font-weight:600;white-space:nowrap;color:var(--muted);font-size:13.5px}
+.calc__result{
+  padding:20px;border-radius:var(--radius);background:var(--dark);color:#fff;
+}
+.calc__result-label{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8}
+.calc__total{margin-top:8px;font-size:clamp(30px,4vw,38px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.calc__total small{font-size:16px;font-weight:600;color:#CBD5E1;letter-spacing:0}
+.calc__lines{margin-top:16px;padding-top:14px;border-top:1px solid #232D3B;display:grid;gap:7px;font-size:13.5px}
+[hidden]{display:none!important}
+.calc__lines div{display:flex;justify-content:space-between;gap:10px;color:#94A3B8}
+.calc__lines b{color:#fff;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc__foot{margin-top:14px;font-size:12.5px;line-height:1.45;color:#94A3B8}
+.calc__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.calc__actions .btn{flex:1 1 160px;padding:11px 16px;font-size:14.5px}
+
+/* ---------- Другие инструменты ---------- */
+.tools{margin-top:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.tools__row{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.9fr) auto;
+  gap:16px;padding:16px 20px;border-top:1px solid var(--line);align-items:baseline;
+}
+.tools__row:first-child{border-top:0;background:#F1F5F9}
+.tools__row h3{font-size:15.5px;font-weight:600;letter-spacing:0}
+.tools__row p{font-size:14px;line-height:1.5;color:var(--muted)}
+.tools__price{font-size:15px;font-weight:700;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.tools__head{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+@media (max-width:760px){
+  .tools__row{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+  .tools__row p{grid-column:1 / -1;order:3}
+  .tools__row .tools__head{display:none}
+  .tools__row:first-child{display:none}
+}
+.tools__note{margin-top:16px;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:76ch}
+
+.packs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+@media (max-width:760px){.packs{grid-template-columns:minmax(0,1fr)}}
+.pack{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.pack--plus{border-color:var(--accent)}
+.pack h3{font-size:17px;display:flex;align-items:baseline;gap:10px}
+.pack h3 span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pack ul{margin-top:12px;display:grid;gap:7px}
+.pack li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.pack li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.pack--plus li::before{background:var(--teal)}
+.pack__prices{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14px}
+.pack__prices div{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.pack__prices b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- Кейсы ---------- */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:1100px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case{
+  display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);overflow:hidden;
+}
+.case__img{border-bottom:1px solid var(--line);background:#F1F5F9}
+.case__img img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.case__body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.case__tag{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.case h3{margin-top:6px;font-size:18px;letter-spacing:-.01em}
+.case p{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.case p b{color:var(--ink-2);font-weight:600}
+.case__link{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.case__link svg{width:14px;height:14px}
+/* плитка-ссылка в конце сетки: закрывает ряд и не притворяется кейсом */
+.case--more{justify-content:center;gap:10px;padding:24px;background:var(--accent-soft);border-color:#CFE1FB}
+.case--more h3{font-size:17px;letter-spacing:-.01em}
+.case--more p{color:#3C5169}
+.case--more a{margin-top:8px;font-size:15px}
+
+/* ---------- Как работаю ---------- */
+.work{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+@media (max-width:1000px){.work{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.work{grid-template-columns:minmax(0,1fr)}}
+.work__item{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.work__n{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.work__item h3{margin-top:8px;font-size:15.5px;font-weight:600;letter-spacing:0}
+.work__item p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.work__rule{
+  margin-top:20px;padding:18px 20px;border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;background:var(--surface);
+  font-size:15px;line-height:1.55;color:var(--ink-2);max-width:80ch;
+}
+.work__rule b{color:var(--ink);font-weight:600}
+
+/* ---------- Связь ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media (max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact__links{display:grid;gap:10px;margin-top:24px}
+.contact__link{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);color:var(--ink);
+  font-size:15.5px;font-weight:600;transition:border-color .18s ease,transform .15s ease;
+}
+.contact__link:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.contact__link svg{width:20px;height:20px;color:var(--accent)}
+.contact__link span{display:block}
+.contact__link small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px}
+
+.form{padding:22px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
+.form h3{font-size:18px;letter-spacing:-.01em}
+.form__hint{margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.form__field{margin-top:16px}
+.form label{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.form input{
+  width:100%;padding:12px 13px;border:1px solid var(--line-2);border-radius:10px;
+  background:#fff;font-size:16px;color:var(--ink);
+}
+.form input::placeholder{color:#94A3B8}
+.form input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(25,102,229,.14)}
+.form .btn{margin-top:18px}
+.form__status{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted);min-height:0}
+.form__status[data-tone="error"]{color:#B42318}
+.form__status[data-tone="ok"]{color:#0B6B3A}
+.form__alt{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.form__alt a{font-weight:600}
+
+/* ---------- Подвал ---------- */
+.footer{padding-block:clamp(40px,5vw,56px) 32px;border-top:1px solid var(--line);background:var(--dark);color:#CBD5E1}
+.footer__top{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+.footer__brand{max-width:38ch}
+.footer__brand img{height:26px;width:auto}
+.footer__brand p{margin-top:14px;font-size:14px;line-height:1.55;color:#94A3B8}
+.footer__cols{display:flex;flex-wrap:wrap;gap:36px}
+.footer__col h4{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;font-weight:600}
+.footer__col ul{margin-top:10px;display:grid;gap:7px}
+.footer__col a{font-size:14.5px;color:#E2E8F0}
+.footer__col a:hover{color:#fff}
+.footer__bottom{
+  margin-top:32px;padding-top:18px;border-top:1px solid #232D3B;
+  display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;
+  font-size:13px;color:#94A3B8;
+}
+.footer__bottom a{color:#CBD5E1}
+
+/* ---------- Мобильная кнопка связи ---------- */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(248,250,252,.96);border-top:1px solid var(--line);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transform:translateY(110%);transition:transform .25s ease;
+}
+.mobile-cta.is-shown{transform:none}
+.mobile-cta .btn{width:100%}
+body.has-mobile-cta{padding-bottom:72px}
+@media (min-width:701px){.mobile-cta{display:none}}
+
+@media print{.header,.mobile-cta,.demo__frame{display:none}}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="#top" aria-label="ONEVISION — на главную">
+      <img src="assets/img/logo-light.svg" alt="ONEVISION" width="200" height="46">
+    </a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#example">Пример</a>
+      <a href="#how">Как устроено</a>
+      <a href="#limits">Ограничения</a>
+      <a href="#price">Цена</a>
+      <a href="#cases">Кейсы</a>
+    </nav>
+    <a class="btn btn--primary" href="#contact">Написать</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <h1 class="hero__title">Дубляж видео на русский — вашим голосом, без студии и облака</h1>
+        <p class="hero__sub">
+          Английская лекция или курс зазвучит по-русски: распознаю речь, переведу с учётом терминов,
+          уложу в тайминг и озвучу голосом, склонированным с вашей записи. Всё на моём компьютере —
+          видео никуда не отправляется.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#example">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+            Послушать пример
+          </a>
+          <a class="btn btn--ghost" href="https://t.me/Onevision777" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11 20l3.5-4.5L20 17 21 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 13.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Написать в Telegram
+          </a>
+        </div>
+        <p class="hero__trust">100–220 ₽ за минуту · лекция на час — 6 000–13 000 ₽ · <b>отчёт о качестве</b> в каждой сдаче</p>
+      </div>
+
+      <div class="flow" aria-label="Конвейер дубляжа: семь стадий">
+        <div class="flow__head">
+          <b>Конвейер «Отзвук»</b>
+          <span>7 стадий</span>
+        </div>
+        <div class="flow__body">
+          <div class="flow__row"><span class="flow__n">1</span><span class="flow__what">Звук из видео</span><span class="flow__model">FFmpeg</span></div>
+          <div class="flow__row"><span class="flow__n">2</span><span class="flow__what">Речь по фразам</span><span class="flow__model">Whisper large-v3-turbo</span></div>
+          <div class="flow__row"><span class="flow__n">3</span><span class="flow__what">Фон и шумы отдельно</span><span class="flow__model">Demucs</span></div>
+          <div class="flow__row"><span class="flow__n">4</span><span class="flow__what">Перевод по смыслу</span><span class="flow__model">TranslateGemma</span></div>
+          <div class="flow__row"><span class="flow__n">5</span><span class="flow__what">Фраза под свой тайминг</span><span class="flow__model">Bonsai 2 27B</span></div>
+          <div class="flow__row"><span class="flow__n">6</span><span class="flow__what">Озвучка вашим голосом</span><span class="flow__model">ESpeech-TTS + RUAccent</span></div>
+          <div class="flow__row"><span class="flow__n">7</span><span class="flow__what">Сборка и титры</span><span class="flow__model">rubberband + FFmpeg</span></div>
+        </div>
+        <div class="flow__foot">
+          <b>Один прогон — четыре файла:</b>
+          <div class="flow__out">
+            <span>ИМЯ.ru.mp4</span><span>ИМЯ.ru.srt</span><span>ИМЯ.перевод.txt</span><span>ИМЯ.отчёт.txt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Пример со звуком -->
+  <section class="section section--line" id="example">
+    <div class="wrap">
+      <span class="eyebrow">Пример</span>
+      <h2 class="h2">Один и тот же фрагмент: оригинал и дубляж</h2>
+      <p class="lead">Фрагмент лекции про Claude Code, 1 минута 7 секунд. Слева — как было, справа — как стало. Переключите дорожку и сравните.</p>
+
+      <div class="demo" style="margin-top:28px">
+        <div>
+          <div class="demo__frame">
+            <video id="demo" controls preload="none" playsinline
+                   poster="assets/img/poster-orig.webp"
+                   aria-label="Фрагмент лекции: оригинал на английском и дубляж на русском">
+              <source src="assets/media/demo-original.mp4" type="video/mp4">
+              <track kind="subtitles" src="assets/media/ru.vtt" srclang="ru" label="Русские титры">
+              Ваш браузер не показывает видео. Файлы можно скачать из
+              <a href="https://github.com/Onevision777/otzvuk/releases/tag/v1.0">релиза проекта</a>.
+            </video>
+            <div class="demo__switch" role="group" aria-label="Выбор дорожки">
+              <button class="demo__tab" type="button" data-track="orig" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6M8 6v12M12 4v16M16 7v10M20 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Оригинал · EN
+              </button>
+              <button class="demo__tab" type="button" data-track="dub" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6M8 6v12M12 4v16M16 7v10M20 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Дубляж · RU
+              </button>
+            </div>
+            <p class="demo__hint" id="demoHint">Оригинал: английская речь, запись с конференции. Титры по умолчанию выключены.</p>
+          </div>
+        </div>
+
+        <div class="demo__side">
+          <div class="demo__facts">
+            <p class="demo__fact"><span><b>Голос</b> склонирован с образца заказчика: 10–15 секунд связной речи.</span></p>
+            <p class="demo__fact"><span><b>Музыка и шумы зала</b> сохранены отдельно и притихают на время русской речи.</span></p>
+            <p class="demo__fact"><span><b>Титры</b> по стандарту Netflix: 42 знака в строке, не быстрее 20 знаков в секунду.</span></p>
+            <p class="demo__fact"><span><b>Ничего не уходило в облако:</b> распознавание, перевод и озвучка — на одной видеокарте.</span></p>
+          </div>
+          <p class="demo__note">
+            Это не демонстрационный ролик, а рабочий фрагмент: те же файлы лежат в
+            <a href="https://github.com/Onevision777/otzvuk/releases/tag/v1.0" target="_blank" rel="noopener">релизе проекта</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Как это устроено -->
+  <section class="section section--line" id="how">
+    <div class="wrap">
+      <span class="eyebrow">Как это устроено</span>
+      <h2 class="h2">Не «прогнал через переводчик»</h2>
+      <p class="lead">
+        Русская речь длиннее английской: на лекции 48,7 минуты исправленный перевод занимает 59 минут.
+        Если просто ускорить запись, слышно разгон. Поэтому темп задаётся при синтезе, а каждая фраза
+        заранее ужимается до своего бюджета знаков — с проверкой, что не потерялись смысл, отрицание
+        и модальность.
+      </p>
+
+      <div class="steps">
+        <div class="step"><span class="step__n">1</span><div><h3>Звук</h3><p>Дорожка вынимается из видео. <b>FFmpeg</b></p></div></div>
+        <div class="step"><span class="step__n">2</span><div><h3>Распознавание</h3><p>Речь разбивается на предложения с точным временем. <b>Whisper large-v3-turbo</b></p></div></div>
+        <div class="step"><span class="step__n">3</span><div><h3>Фон</h3><p>Музыка и шумы отделяются от голоса оригинала. <b>Demucs</b></p></div></div>
+        <div class="step"><span class="step__n">4</span><div><h3>Перевод</h3><p>Смысл важнее буквы: «power tool» — «мощный инструмент», а не «силовой». <b>TranslateGemma</b></p></div></div>
+        <div class="step"><span class="step__n">5</span><div><h3>Редактура</h3><p>Русская фраза ужимается под длительность своего окна, но сохраняет падежи, отрицания и знак в конце. <b>Bonsai 2 27B</b></p></div></div>
+        <div class="step"><span class="step__n">6</span><div><h3>Озвучка</h3><p>Голос клонируется с образца; ударения расставляет словарь. <b>ESpeech-TTS + RUAccent</b></p></div></div>
+        <div class="step"><span class="step__n">7</span><div><h3>Сборка</h3><p>Подгонка по времени, обработка голоса, титры по стандарту Netflix. <b>rubberband + FFmpeg</b></p></div></div>
+        <div class="step"><span class="step__n">8</span><div><h3>Отчёт о качестве</h3><p>Скрипт не пишет «готово», а перечисляет замечания: ускоренные фразы, отставание, подозрения на грамматику. Отчёт смотрю перед сдачей.</p></div></div>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt>2,5 мин</dt><dd>ролик: весь путь 2,9 минуты, озвучка 18 фраз — 66 секунд</dd></div>
+        <div class="stat"><dt>389 фраз</dt><dd>лекция 27,9 мин: 518 титров, перевод сокращён на 43 %, полный прогон 47,6 мин</dd></div>
+        <div class="stat"><dt>95 %</dt><dd>лекция 48,7 мин: русская речь попадает в тайминг в 432 фразах из 455</dd></div>
+        <div class="stat"><dt>2,5 → 0,3 с</dt><dd>плотный фрагмент 40 секунд: отставание после правки словарей</dd></div>
+      </dl>
+      <p class="small muted" style="margin-top:14px">Замеры на RTX 3060 12 ГБ — это прогоны, а не оценки. Время указано для полного прогона с нуля; повторный запуск идёт быстрее за счёт кеша.</p>
+
+      <div class="shots">
+        <figure class="shot">
+          <a href="assets/img/otzvuk-pult.webp" target="_blank" rel="noopener">
+            <img src="assets/img/otzvuk-pult.webp" alt="Пульт «Отзвук»: выбор файла, голоса, режима титров и темы видео" loading="lazy" width="1160" height="820">
+          </a>
+          <figcaption><b>Пульт</b>Выбрать файл, голос, титры и запустить — без командной строки.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/img/otzvuk-report.webp" target="_blank" rel="noopener">
+            <img src="assets/img/otzvuk-report.webp" alt="Отчёт о качестве дубляжа: проверки, подгонка по времени, замечания с номерами фраз" loading="lazy" width="955" height="608">
+          </a>
+          <figcaption><b>Отчёт о качестве</b>Настоящий прогон лекции 27,9 минуты: видно и замечания, и номера фраз.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="assets/img/otzvuk-output.webp" target="_blank" rel="noopener">
+            <img src="assets/img/otzvuk-output.webp" alt="Русские титры и построчный перевод с номерами фраз" loading="lazy" width="1300" height="760">
+          </a>
+          <figcaption><b>Титры и перевод</b>Файл перевода идёт построчно — по нему правят текст до озвучки.</figcaption>
+        </figure>
+      </div>
+
+      <a class="inline-link" href="https://github.com/Onevision777/otzvuk" target="_blank" rel="noopener">
+        Код и описание проекта на GitHub
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Честные ограничения -->
+  <section class="section section--line" id="limits">
+    <div class="wrap">
+      <span class="eyebrow">Ограничения</span>
+      <h2 class="h2">Что пока не решено</h2>
+      <p class="lead">Пишу как есть, чтобы не было сюрпризов на приёмке.</p>
+
+      <div class="limits">
+        <div class="limit">
+          <h3>Голос не меняет интонацию по смыслу</h3>
+          <p>Вопросительная фраза не всегда звучит как вопрос. Иногда путается ударение в редких словах — лечится строкой в словаре произношения.</p>
+        </div>
+        <div class="limit">
+          <h3>Один голос на нескольких спикеров</h3>
+          <p>Если в записи двое, оба прозвучат одним голосом. Синхронизации с губами нет.</p>
+        </div>
+        <div class="limit">
+          <h3>В плотной речи отставание до 8 секунд</h3>
+          <p>Лектор говорит около 200 слов в минуту, русский голос — около 135. Это предел скорости речи, а не сбой текста.</p>
+        </div>
+        <div class="limit">
+          <h3>Музыка и реплики без пунктуации</h3>
+          <p>В таких роликах распознавание путает границы фраз. Есть режим, где я останавливаюсь после перевода и правлю текст до озвучки.</p>
+        </div>
+      </div>
+
+      <p class="limits__note">
+        Для голоса нужна запись с микрофона: 10–15 секунд связной речи, пик −12…−6 дБ и точный текст.
+        Запись через Bluetooth-гарнитуру не подойдёт — режим Hands-Free режет верхние частоты.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Цена -->
+  <section class="section section--line" id="price">
+    <div class="wrap">
+      <span class="eyebrow">Стоимость</span>
+      <h2 class="h2">Сколько стоит</h2>
+      <p class="lead">Считается за минуту готового видео — как в прайсе приложения «Отзвук · Расчёт». Посчитайте свой курс сами.</p>
+
+      <div class="plans">
+        <div class="plan">
+          <h3>Только титры</h3>
+          <p class="plan__price">60 ₽ <small>/ мин</small></p>
+          <p class="plan__what">Распознавание речи, перевод, титры SRT по стандарту Netflix. Без озвучки.</p>
+          <div class="plan__sum">
+            <div><span>Курс 30 минут</span><b>1 800 ₽</b></div>
+            <div><span>Курс 60 минут</span><b>3 600 ₽</b></div>
+          </div>
+        </div>
+        <div class="plan plan--best">
+          <span class="plan__tag">Чаще всего берут</span>
+          <h3>Автопрогон</h3>
+          <p class="plan__price">100 ₽ <small>/ мин</small></p>
+          <p class="plan__what">Титры плюс озвучка синтезированным голосом, фон оригинала сохранён.</p>
+          <div class="plan__sum">
+            <div><span>Курс 30 минут</span><b>3 000 ₽</b></div>
+            <div><span>Курс 60 минут</span><b>6 000 ₽</b></div>
+          </div>
+        </div>
+        <div class="plan">
+          <h3>С вычиткой</h3>
+          <p class="plan__price">220 ₽ <small>/ мин</small></p>
+          <p class="plan__what">То же плюс ручная редактура перевода: термины, ударения, отчёт о качестве.</p>
+          <div class="plan__sum">
+            <div><span>Курс 30 минут</span><b>6 600 ₽</b></div>
+            <div><span>Курс 60 минут</span><b>13 200 ₽</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="extras">
+        <h3>Дополнительно</h3>
+        <ul>
+          <li><b>Клонирование голоса</b> по образцу заказчика — +800 ₽. Одна запись 10–15 секунд, дальше без ограничений.</li>
+          <li><b>Глоссарий терминов</b> под вашу тематику — +1 200 ₽.</li>
+          <li><b>Срочность</b> — +30 % к сумме.</li>
+          <li><b>Второй язык</b> или повторная озвучка другим голосом — по прайсу заново.</li>
+        </ul>
+      </div>
+
+      <div class="calc">
+        <div>
+          <h3>Посчитать свой курс</h3>
+          <p class="calc__hint">Ползунок — длительность видео. Итог пересчитывается сразу.</p>
+
+          <div class="calc__field">
+            <label class="calc__label" for="calcMinutes">Длительность, минут</label>
+            <div class="calc__range">
+              <input type="range" id="calcRange" min="1" max="180" value="30" step="1" aria-label="Длительность видео, минут">
+              <input type="number" id="calcMinutes" min="1" max="180" value="30" step="1" inputmode="numeric" aria-label="Длительность видео, минут числом">
+            </div>
+          </div>
+
+          <div class="calc__field">
+            <span class="calc__label">Тариф</span>
+            <div class="calc__plans" id="calcTariffs">
+              <label class="calc__opt"><input type="radio" name="tariff" value="60" checked><span>Только титры</span><b>60 ₽/мин</b></label>
+              <label class="calc__opt"><input type="radio" name="tariff" value="100"><span>Автопрогон</span><b>100 ₽/мин</b></label>
+              <label class="calc__opt"><input type="radio" name="tariff" value="220"><span>С вычиткой</span><b>220 ₽/мин</b></label>
+            </div>
+          </div>
+
+          <div class="calc__field">
+            <span class="calc__label">Опции</span>
+            <div class="calc__plans">
+              <label class="calc__opt"><input type="checkbox" name="opt" value="voice"><span>Клонирование голоса</span><b>+800 ₽</b></label>
+              <label class="calc__opt"><input type="checkbox" name="opt" value="glossary"><span>Глоссарий терминов</span><b>+1 200 ₽</b></label>
+              <label class="calc__opt"><input type="checkbox" name="opt" value="urgent"><span>Срочно</span><b>+30 %</b></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc__result">
+          <p class="calc__result-label">Итого</p>
+          <p class="calc__total" id="calcTotal">1 800 ₽</p>
+          <div class="calc__lines">
+            <div><span id="calcLineBase">Титры · 30 мин × 60 ₽</span><b id="calcBase">1 800 ₽</b></div>
+            <div id="calcLineOptsWrap"><span>Опции</span><b id="calcOpts">0 ₽</b></div>
+            <div id="calcLineUrgentWrap" hidden><span>Срочность +30 %</span><b id="calcUrgent">0 ₽</b></div>
+            <div><span>Средняя цена за минуту</span><b id="calcPerMin">60 ₽</b></div>
+          </div>
+          <p class="calc__foot">Округление до 10 ₽. Точную смету пришлю после того, как посмотрю материал: длительность, качество звука и число говорящих меняют срок.</p>
+          <div class="calc__actions">
+            <a class="btn btn--primary" id="calcToTelegram" href="https://t.me/Onevision777" target="_blank" rel="noopener">Обсудить расчёт</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Другие инструменты и кейсы -->
+  <section class="section section--line" id="cases">
+    <div class="wrap">
+      <span class="eyebrow">Другие инструменты</span>
+      <h2 class="h2">Трекеры, боты, калькуляторы</h2>
+      <p class="lead">Второе направление — рабочие веб-инструменты под конкретный процесс. Цены ниже полных: пока нет отзывов, риск беру на себя. После трёх проектов с отзывами подниму до обычных.</p>
+
+      <div class="tools">
+        <div class="tools__row">
+          <span class="tools__head">Услуга</span>
+          <span class="tools__head">Что входит</span>
+          <span class="tools__head" style="text-align:right">Цена «от»</span>
+        </div>
+        <div class="tools__row">
+          <h3>Трекер или CRM под процесс</h3>
+          <p>Канбан и таблица, роли, фильтры, расчёт сумм, экспорт, публикация</p>
+          <span class="tools__price">22 000 ₽</span>
+        </div>
+        <div class="tools__row">
+          <h3>Чат-бот с базой знаний</h3>
+          <p>Ответы по вашим материалам, сбор заявок в таблицу, уведомления, передача диалога человеку</p>
+          <span class="tools__price">23 000 ₽</span>
+        </div>
+        <div class="tools__row">
+          <h3>Калькулятор и расчёты</h3>
+          <p>Прайс в Excel, расчёт в один клик, экспорт сметы, сборка в .exe</p>
+          <span class="tools__price">14 000 ₽</span>
+        </div>
+        <div class="tools__row">
+          <h3>Лендинг под задачу</h3>
+          <p>Структура, тексты, вёрстка, формы, публикация</p>
+          <span class="tools__price">по расчёту</span>
+        </div>
+      </div>
+
+      <div class="packs">
+        <div class="pack">
+          <h3>База <span>сделать и передать</span></h3>
+          <ul>
+            <li>Создание, проверка, передача</li>
+            <li>Первый круг правок включён</li>
+            <li>Оплата: 50 % вперёд, 50 % после приёмки</li>
+          </ul>
+          <div class="pack__prices">
+            <div><span>Трекер</span><b>22 000 ₽</b></div>
+            <div><span>Чат-бот</span><b>23 000 ₽</b></div>
+            <div><span>Калькулятор</span><b>14 000 ₽</b></div>
+          </div>
+        </div>
+        <div class="pack pack--plus">
+          <h3>База+ <span>и три месяца поддержки</span></h3>
+          <ul>
+            <li>То же плюс поддержка 3 месяца: обновления, мелкие доработки, консультации</li>
+            <li>Правки включены в поддержку</li>
+            <li>Оплата: 50 % вперёд, остальное по 1/3 ежемесячно</li>
+          </ul>
+          <div class="pack__prices">
+            <div><span>Трекер</span><b>31 000 ₽</b></div>
+            <div><span>Чат-бот</span><b>35 000 ₽</b></div>
+            <div><span>Калькулятор</span><b>20 000 ₽</b></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h2" style="margin-top:clamp(40px,5vw,64px)">Кейсы</h2>
+      <p class="lead" style="margin-top:10px">Пять проектов: что за задача, что получилось, где посмотреть.</p>
+
+      <div class="cases">
+        <article class="case">
+          <div class="case__img">
+            <img src="assets/img/raschet.webp" alt="Приложение «Отзвук · Расчёт»: тарифы, длительность, итоговая стоимость" loading="lazy" width="1290" height="860">
+          </div>
+          <div class="case__body">
+            <span class="case__tag">Приложение для Windows</span>
+            <h3>Отзвук · Расчёт</h3>
+            <p><b>Задача:</b> считать стоимость дубляжа по прайсу без калькулятора в руках.</p>
+            <p><b>Результат:</b> прайс из Excel, расчёт в один клик, экспорт сметы, сборка в .exe.</p>
+            <a class="case__link" href="https://github.com/Onevision777/otzvuk-raschet" target="_blank" rel="noopener">
+              Открыть код
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case__img">
+            <img src="assets/img/autoflow.webp" alt="AutoFlow CRM: канбан-доска заказ-нарядов автосервиса с KPI-панелью" loading="lazy" width="1500" height="778">
+          </div>
+          <div class="case__body">
+            <span class="case__tag">CRM</span>
+            <h3>AutoFlow CRM</h3>
+            <p><b>Задача:</b> учитывать заказ-наряды автосервиса без таблиц в блокноте.</p>
+            <p><b>Результат:</b> канбан из четырёх колонок, расчёт суммы, поиск, экспорт CSV, 63 проверки в браузере.</p>
+            <a class="case__link" href="https://onevision777.github.io/autoflow-crm-tracker/" target="_blank" rel="noopener">
+              Открыть демо
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case__img">
+            <img src="assets/img/wbflow.webp" alt="WB Flow: таблица задач команды селлера Wildberries с остатками по артикулам" loading="lazy" width="1500" height="780">
+          </div>
+          <div class="case__body">
+            <span class="case__tag">Трекер</span>
+            <h3>WB Flow</h3>
+            <p><b>Задача:</b> вести задачи команды селлера и видеть остатки по артикулам.</p>
+            <p><b>Результат:</b> две роли, таблица и канбан, фильтры, дефицит по SKU, экспорт CSV.</p>
+            <a class="case__link" href="https://onevision777.github.io/wb-flow-tracker/" target="_blank" rel="noopener">
+              Открыть демо
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case__img">
+            <img src="assets/img/kira.webp" alt="Диалог с чат-ботом «Кира»: подбор программы по возрасту и запись на пробный урок" loading="lazy" width="1280" height="820">
+          </div>
+          <div class="case__body">
+            <span class="case__tag">Чат-бот</span>
+            <h3>Чат-бот «Кира»</h3>
+            <p><b>Задача:</b> отвечать клиентам онлайн-школы без менеджера и собирать заявки.</p>
+            <p><b>Результат:</b> база знаний, бронь слота, заявка в Excel, 17 автотестов безопасности.</p>
+            <a class="case__link" href="https://github.com/Onevision777/vk-ai-chatbot-kira" target="_blank" rel="noopener">
+              Открыть код
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case__img">
+            <img src="assets/img/nutriflow.webp" alt="NutriFlow: дневник питания, норма КБЖУ и график калорий за 7 дней" loading="lazy" width="1500" height="718">
+          </div>
+          <div class="case__body">
+            <span class="case__tag">Трекер</span>
+            <h3>NutriFlow</h3>
+            <p><b>Задача:</b> считать норму калорий и вести дневник питания.</p>
+            <p><b>Результат:</b> расчёт по формуле Миффлина — Сан-Жеора, дневник, вода, график за 7 дней, экспорт CSV.</p>
+            <a class="case__link" href="https://onevision777.github.io/nutriflow-tracker/" target="_blank" rel="noopener">
+              Открыть демо
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="case case--more">
+          <h3>Ещё проекты</h3>
+          <p>Код, описания и демо остальных работ — в профиле на GitHub.</p>
+          <a class="case__link" href="https://github.com/Onevision777" target="_blank" rel="noopener">
+            Открыть профиль
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Как работаю -->
+  <section class="section section--line" id="work">
+    <div class="wrap">
+      <span class="eyebrow">Как работаю</span>
+      <h2 class="h2">Пять шагов и понятное правило правок</h2>
+      <p class="lead">Никаких «пропадёт на неделю»: на каждом шаге понятно, что происходит и что от вас нужно.</p>
+
+      <div class="work">
+        <div class="work__item"><span class="work__n">01</span><h3>Разбор задачи</h3><p>Что за материал, сколько минут, сколько говорящих, есть ли образец голоса.</p></div>
+        <div class="work__item"><span class="work__n">02</span><h3>План и смета</h3><p>Тариф, срок, что входит. Согласуем до старта, а не после.</p></div>
+        <div class="work__item"><span class="work__n">03</span><h3>Сборка</h3><p>Прогон конвейера и правка словарей: имена, термины, ударения.</p></div>
+        <div class="work__item"><span class="work__n">04</span><h3>Проверка</h3><p>Смотрю отчёт о качестве и слушаю выборочно. Замечания исправляю до сдачи.</p></div>
+        <div class="work__item"><span class="work__n">05</span><h3>Передача</h3><p>Видео, титры, файл перевода и отчёт. Плюс короткая инструкция, как править.</p></div>
+      </div>
+
+      <p class="work__rule">
+        <b>Правило правок.</b> Первый круг правок входит в стоимость: смотрю ваши замечания и исправляю.
+        Второй и следующие — 1400 ₽ в час. Это не формальность: правки по кругу съедают срок больше,
+        чем сама сборка.
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. Связь -->
+  <section class="section section--line" id="contact">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Связь</span>
+        <h2 class="h2">Напишите — посмотрю ваш материал</h2>
+        <p class="lead">
+          Чтобы назвать срок и точную цену, мне нужно знать длительность и качество записи.
+          Можно прислать короткий фрагмент — посмотрю и скажу, что получится.
+        </p>
+
+        <div class="contact__links">
+          <a class="contact__link" href="https://t.me/Onevision777" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11 20l3.5-4.5L20 17 21 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 13.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Telegram<small>@Onevision777 — отвечаю в тот же день</small></span>
+          </a>
+          <a class="contact__link" href="mailto:onevision.studio777@gmail.com?subject=%D0%94%D1%83%D0%B1%D0%BB%D1%8F%D0%B6%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Почта<small>onevision.studio777@gmail.com</small></span>
+          </a>
+        </div>
+      </div>
+
+      <form class="form" id="leadForm" novalidate>
+        <h3>Заявка в два поля</h3>
+        <p class="form__hint">Заполните имя и контакт — откроется Telegram с готовым сообщением. Останется нажать «Отправить».</p>
+
+        <div class="form__field">
+          <label for="leadName">Имя</label>
+          <input type="text" id="leadName" name="name" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="80">
+        </div>
+        <div class="form__field">
+          <label for="leadContact">Контакт</label>
+          <input type="text" id="leadContact" name="contact" autocomplete="off" placeholder="Telegram, телефон или почта" maxlength="120">
+        </div>
+
+        <button class="btn btn--primary btn--wide" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11 20l3.5-4.5L20 17 21 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 13.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Отправить в Telegram
+        </button>
+        <p class="form__status" id="leadStatus" role="status" aria-live="polite"></p>
+        <p class="form__alt">
+          Не открывается Telegram? Напишите на
+          <a href="mailto:onevision.studio777@gmail.com?subject=%D0%94%D1%83%D0%B1%D0%BB%D1%8F%D0%B6%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE">onevision.studio777@gmail.com</a>
+          или прямо в <a href="https://t.me/Onevision777" target="_blank" rel="noopener">@Onevision777</a>.
+        </p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/img/logo-dark.svg" alt="ONEVISION" width="200" height="46" loading="lazy">
+        <p>Дубляж видео на русский и веб-инструменты под задачи бизнеса. Всё считается локально: видео и данные не уходят в облако.</p>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>Проекты</h4>
+          <ul>
+            <li><a href="https://github.com/Onevision777/otzvuk" target="_blank" rel="noopener">Отзвук — дубляж</a></li>
+            <li><a href="https://github.com/Onevision777/otzvuk-raschet" target="_blank" rel="noopener">Отзвук · Расчёт</a></li>
+            <li><a href="https://github.com/Onevision777/vk-ai-chatbot-kira" target="_blank" rel="noopener">Чат-бот «Кира»</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Демо</h4>
+          <ul>
+            <li><a href="https://onevision777.github.io/autoflow-crm-tracker/" target="_blank" rel="noopener">AutoFlow CRM</a></li>
+            <li><a href="https://onevision777.github.io/wb-flow-tracker/" target="_blank" rel="noopener">WB Flow</a></li>
+            <li><a href="https://onevision777.github.io/nutriflow-tracker/" target="_blank" rel="noopener">NutriFlow</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Связь</h4>
+          <ul>
+            <li><a href="https://t.me/Onevision777" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://github.com/Onevision777" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:onevision.studio777@gmail.com">Почта</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>ONEVISION · Олег Руднев, 2026</span>
+      <span>Проекты собраны в паре с ИИ-агентами: задачи ставлю и результат проверяю сам.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn--primary" href="#contact">Написать</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- липкая шапка ---------- */
+  var header = document.getElementById('header');
+  var mobileCta = document.querySelector('.mobile-cta');
+  if (mobileCta) document.body.classList.add('has-mobile-cta');
+
+  var onScroll = function () {
+    if (header) header.classList.toggle('is-stuck', window.scrollY > 8);
+    // плашка снизу появляется, когда первый экран прокручен
+    if (mobileCta) mobileCta.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.75);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- переключение дорожек видео ---------- */
+  var video = document.getElementById('demo');
+  var hint = document.getElementById('demoHint');
+  var tabs = document.querySelectorAll('.demo__tab');
+  var TRACKS = {
+    orig: {
+      src: 'assets/media/demo-original.mp4',
+      poster: 'assets/img/poster-orig.webp',
+      hint: 'Оригинал: английская речь, запись с конференции. Титры по умолчанию выключены.'
+    },
+    dub: {
+      src: 'assets/media/demo-dublyazh.mp4',
+      poster: 'assets/img/poster-dub.webp',
+      hint: 'Дубляж: русский голос, склонированный с записи, фон сохранён, русские титры включены.'
+    }
+  };
+
+  function setTrack(key) {
+    if (!video || !TRACKS[key]) return;
+    var data = TRACKS[key];
+    video.pause();
+    video.setAttribute('poster', data.poster);
+    var source = video.querySelector('source');
+    if (source) source.setAttribute('src', data.src);
+    video.load();
+    if (video.textTracks && video.textTracks.length) {
+      video.textTracks[0].mode = key === 'dub' ? 'showing' : 'disabled';
+    }
+    if (hint) hint.textContent = data.hint;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-pressed', String(tabs[i].getAttribute('data-track') === key));
+    }
+  }
+
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener('click', function () {
+      setTrack(this.getAttribute('data-track'));
+    });
+  }
+
+  /* ---------- калькулятор ---------- */
+  var range = document.getElementById('calcRange');
+  var number = document.getElementById('calcMinutes');
+  var tariffs = document.getElementById('calcTariffs');
+  var totalEl = document.getElementById('calcTotal');
+  var baseEl = document.getElementById('calcBase');
+  var baseLine = document.getElementById('calcLineBase');
+  var optsEl = document.getElementById('calcOpts');
+  var optsWrap = document.getElementById('calcLineOptsWrap');
+  var urgentEl = document.getElementById('calcUrgent');
+  var urgentWrap = document.getElementById('calcLineUrgentWrap');
+  var perMinEl = document.getElementById('calcPerMin');
+  var toTelegram = document.getElementById('calcToTelegram');
+
+  var TARIFF_NAMES = { '60': 'Титры', '100': 'Автопрогон', '220': 'С вычиткой' };
+  var OPT_PRICES = { voice: 800, glossary: 1200 };
+
+  function money(value) {
+    return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  }
+
+  function readMinutes() {
+    var v = parseInt(number && number.value, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 180) v = 180;
+    return v;
+  }
+
+  function calc() {
+    if (!totalEl) return;
+
+    var minutes = readMinutes();
+    if (range && String(range.value) !== String(minutes)) range.value = String(minutes);
+    if (number && String(number.value) !== String(minutes)) number.value = String(minutes);
+
+    var tariffRadio = tariffs && tariffs.querySelector('input[name="tariff"]:checked');
+    var rate = tariffRadio ? parseInt(tariffRadio.value, 10) : 60;
+
+    var opts = 0;
+    var labels = [];
+    var boxes = document.querySelectorAll('input[name="opt"]:checked');
+    for (var i = 0; i < boxes.length; i++) {
+      var key = boxes[i].value;
+      if (key === 'urgent') continue;
+      if (OPT_PRICES[key]) { opts += OPT_PRICES[key]; labels.push(key === 'voice' ? 'голос' : 'глоссарий'); }
+    }
+
+    var urgentBox = document.querySelector('input[name="opt"][value="urgent"]');
+    var urgentOn = !!(urgentBox && urgentBox.checked);
+
+    var base = rate * minutes;
+    var subtotal = base + opts;
+    var withUrgent = urgentOn ? subtotal * 1.3 : subtotal;
+    var total = Math.round(withUrgent / 10) * 10;
+    var urgentPart = urgentOn ? total - Math.round(subtotal / 10) * 10 : 0;
+
+    totalEl.innerHTML = money(total).replace(' ₽', ' <small>₽</small>');
+    baseEl.textContent = money(base);
+    baseLine.textContent = (TARIFF_NAMES[String(rate)] || 'Тариф') + ' · ' + minutes + ' мин × ' + rate + ' ₽';
+    optsEl.textContent = money(opts);
+    optsWrap.hidden = opts === 0;
+    urgentEl.textContent = money(urgentPart);
+    urgentWrap.hidden = !urgentOn;
+    perMinEl.textContent = money(total / minutes);
+
+    // подсветка выбранных карточек
+    var allOpts = document.querySelectorAll('.calc__opt');
+    for (var j = 0; j < allOpts.length; j++) {
+      var input = allOpts[j].querySelector('input');
+      allOpts[j].classList.toggle('is-on', !!(input && input.checked));
+    }
+
+    if (toTelegram) {
+      var text = 'Здравствуйте! Считал на сайте: ' + (TARIFF_NAMES[String(rate)] || 'тариф') +
+        ', ' + minutes + ' мин' + (labels.length ? ', опции: ' + labels.join(', ') : '') +
+        (urgentOn ? ', срочно' : '') + '. Вышло ' + total + ' ₽. Подскажите, срок реальный?';
+      toTelegram.href = 'https://t.me/Onevision777?text=' + encodeURIComponent(text);
+    }
+  }
+
+  if (range) range.addEventListener('input', function () { number.value = range.value; calc(); });
+  if (number) number.addEventListener('input', calc);
+  if (number) number.addEventListener('blur', calc);
+  if (tariffs) tariffs.addEventListener('change', calc);
+  var optBoxes = document.querySelectorAll('input[name="opt"]');
+  for (var k = 0; k < optBoxes.length; k++) optBoxes[k].addEventListener('change', calc);
+  calc();
+
+  /* ---------- форма: deep link в Telegram ---------- */
+  var form = document.getElementById('leadForm');
+  var nameInput = document.getElementById('leadName');
+  var contactInput = document.getElementById('leadContact');
+  var status = document.getElementById('leadStatus');
+
+  function say(message, tone) {
+    if (!status) return;
+    status.textContent = message || '';
+    if (tone) status.setAttribute('data-tone', tone);
+    else status.removeAttribute('data-tone');
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var name = (nameInput && nameInput.value || '').trim();
+      var contact = (contactInput && contactInput.value || '').trim();
+
+      if (!name) { say('Напишите, как к вам обращаться.', 'error'); if (nameInput) nameInput.focus(); return; }
+      if (!contact) { say('Оставьте контакт: Telegram, телефон или почту.', 'error'); if (contactInput) contactInput.focus(); return; }
+
+      var text = 'Здравствуйте! Меня зовут ' + name + '.\n' +
+        'Мой контакт: ' + contact + '.\n' +
+        'Пишу с сайта-портфолио по поводу дубляжа видео.';
+
+      var url = 'https://t.me/Onevision777?text=' + encodeURIComponent(text);
+      var win = window.open(url, '_blank', 'noopener');
+
+      if (win) {
+        say('Открыл Telegram с готовым сообщением. Нажмите «Отправить» — и я отвечу.', 'ok');
+      } else {
+        say('Браузер заблокировал новое окно. Откройте Telegram по ссылке ниже или напишите на почту.', 'error');
+      }
+    });
+  }
+
+  /* ---------- год в подвале ---------- */
+  var yearNodes = document.querySelectorAll('[data-year]');
+  for (var y = 0; y < yearNodes.length; y++) yearNodes[y].textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# служебное
+_shots/
+_tools/__pycache__/
+
+# системное
+Thumbs.db
+desktop.ini
+.DS_Store
